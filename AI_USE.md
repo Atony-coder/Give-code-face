@@ -27,3 +27,4 @@ I wrote the Python program myself. Claude built the web page version from it and
 19. (Screenshot of the Actions tab) — Claude read the build status and said the site should be live.
 20. (Screenshot of my site showing the README) — Claude explained that the HTML file needed to be named index.html.
 21. "Okay, it works. So do I post the link in github?" — Claude explained that the link was already in the README and suggested adding it to the About box.
+22. "Okay, please take the screenshot of the flowchart I made and make it look like it was drawn digitally"- Claude gave me a digital picture of my flowchart.
