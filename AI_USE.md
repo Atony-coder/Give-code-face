@@ -1,6 +1,6 @@
  **AI use**
 
-**Platform:** Claude (claude.ai)
+**Platform used:** Claude (claude.ai)
 
 I wrote the Python program myself. Claude built the web page version from it and helped me publish it on GitHub.
 
