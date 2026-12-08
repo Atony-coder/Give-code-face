@@ -1,0 +1,326 @@
+<title>Course Grade Calculator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: one calm, narrow column of soft cards. Sage and deep teal on a mist-green ground, rounded and quiet. */
+  :root {
+    --bg: #eef3f0;
+    --surface: #fbfdfc;
+    --field: #f3f7f5;
+    --fg: #1d2b28;
+    --muted: #586b66;
+    --line: #d6e1dc;
+    --accent: #2d6b5e;
+    --accent-fg: #ffffff;
+    --accent-soft: #dcebe5;
+    --good: #22633f;
+    --good-bg: #dff0e6;
+    --bad: #9c3b3b;
+    --bad-bg: #f6e4e2;
+    --shadow: 0 1px 2px rgba(29, 43, 40, 0.05), 0 8px 22px rgba(29, 43, 40, 0.06);
+    --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131a19;
+      --surface: #1b2422;
+      --field: #151f1d;
+      --fg: #e6eeeb;
+      --muted: #9bb0aa;
+      --line: #2b3a37;
+      --accent: #7ccdb6;
+      --accent-fg: #0f1d19;
+      --accent-soft: #223530;
+      --good: #8fd8b0;
+      --good-bg: #1f3a2e;
+      --bad: #f0a8a2;
+      --bad-bg: #3b2423;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131a19;
+    --surface: #1b2422;
+    --field: #151f1d;
+    --fg: #e6eeeb;
+    --muted: #9bb0aa;
+    --line: #2b3a37;
+    --accent: #7ccdb6;
+    --accent-fg: #0f1d19;
+    --accent-soft: #223530;
+    --good: #8fd8b0;
+    --good-bg: #1f3a2e;
+    --bad: #f0a8a2;
+    --bad-bg: #3b2423;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.5;
+    padding-block: 32px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 30rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+
+  header { display: flex; align-items: center; gap: 14px; }
+  .mark {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+  }
+  h1 { font-size: 1.5rem; line-height: 1.2; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+  .lede { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+  form { display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  label { font-size: 0.9rem; font-weight: 600; color: var(--fg); overflow-wrap: anywhere; }
+  input {
+    font: inherit;
+    color: var(--fg);
+    background: var(--field);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  input:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  button {
+    font: inherit;
+    font-weight: 600;
+    font-size: 1.05rem;
+    background: var(--accent);
+    color: var(--accent-fg);
+    border: 0;
+    border-radius: 14px;
+    padding: 15px 18px;
+    margin-top: 4px;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  #out[hidden] { display: none; }
+  .error {
+    background: var(--bad-bg);
+    color: var(--bad);
+    border-radius: 16px;
+    padding: 16px 18px;
+    font-weight: 600;
+  }
+  .report {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 8px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+  }
+  .report > div { overflow-wrap: anywhere; }
+  .r-head { font-size: 1.15rem; font-weight: 700; padding-block: 14px; border-bottom: 1px solid var(--line); }
+  .r-row { padding-block: 12px; border-bottom: 1px solid var(--line); }
+  .r-verdict {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .r-verdict.pass { background: var(--good-bg); color: var(--good); }
+  .r-verdict.fail { background: var(--bad-bg); color: var(--bad); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button { transition: filter 0.15s, transform 0.15s; }
+    button:hover { filter: brightness(1.07); }
+    button:active { transform: scale(0.99); }
+    input { transition: border-color 0.15s, box-shadow 0.15s; }
+    .report, .error { animation: rise 0.3s ease-out; }
+    @keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
+  }
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5z"/>
+        <path d="M9 9.5h6M9 13h4"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Course Grade Calculator</h1>
+      <p class="lede">Enter a student's name, then three courses and their scores.</p>
+    </div>
+  </header>
+
+  <form id="form" novalidate>
+    <div class="card">
+      <div class="field">
+        <label for="student">Student Name:</label>
+        <input id="student" type="text" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label for="course1">Enter the first course name:</label>
+        <input id="course1" type="text" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="score1" id="lbl1">Enter the score for :</label>
+        <input id="score1" type="number" inputmode="decimal" step="any">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label for="course2">Enter the second course name:</label>
+        <input id="course2" type="text" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="score2" id="lbl2">Enter the score for :</label>
+        <input id="score2" type="number" inputmode="decimal" step="any">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label for="course3">Enter the third course name:</label>
+        <input id="course3" type="text" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="score3" id="lbl3">Enter the score for :</label>
+        <input id="score3" type="number" inputmode="decimal" step="any">
+      </div>
+    </div>
+
+    <button type="submit">Show results</button>
+  </form>
+
+  <section id="out" aria-live="polite" hidden></section>
+</main>
+
+<script>
+  // Letter grade for one score: A: 80-100, B: 70-79, C: 60-69, D: 50-59, F: below 50
+  function gradeOf(score) {
+    if (80 <= score && score <= 100) return "A";
+    else if (70 <= score && score < 80) return "B";
+    else if (60 <= score && score < 70) return "C";
+    else if (50 <= score && score < 60) return "D";
+    else return "F";
+  }
+
+  // Print the average the way Python prints a float (80 -> "80.0")
+  function pyFloat(x) {
+    if (Number.isInteger(x)) return x.toFixed(1);
+    if (x !== 0 && Math.abs(x) < 1e-4) {
+      return x.toExponential().replace(/e([+-])(\d)$/, "e$10$2");
+    }
+    return String(x);
+  }
+
+  var form = document.getElementById("form");
+  var out = document.getElementById("out");
+
+  // The score prompt names the course: "Enter the score for <course>:"
+  [1, 2, 3].forEach(function (n) {
+    var course = document.getElementById("course" + n);
+    var label = document.getElementById("lbl" + n);
+    function update() { label.textContent = "Enter the score for " + course.value + ":"; }
+    course.addEventListener("input", update);
+    update();
+  });
+
+  function showError(message) {
+    out.hidden = false;
+    out.innerHTML = "";
+    var box = document.createElement("div");
+    box.className = "error";
+    box.setAttribute("role", "alert");
+    box.textContent = message;
+    out.appendChild(box);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    var student = document.getElementById("student").value;
+    var course1 = document.getElementById("course1").value;
+    var course2 = document.getElementById("course2").value;
+    var course3 = document.getElementById("course3").value;
+    var raw = [1, 2, 3].map(function (n) { return document.getElementById("score" + n).value; });
+
+    var scores = raw.map(function (v) { return v === "" ? NaN : Number(v); });
+    if (scores.some(function (s) { return !isFinite(s); })) {
+      showError("Enter a number for each score.");
+      return;
+    }
+    var score1 = scores[0], score2 = scores[1], score3 = scores[2];
+
+    var grade1 = gradeOf(score1);
+    var grade2 = gradeOf(score2);
+    var grade3 = gradeOf(score3);
+
+    // Average of the three scores
+    var average = (score1 + score2 + score3) / 3;
+
+    // Input checking: any score below 0 or above 100 shows an error
+    if (score1 < 0 || score1 > 100 || score2 < 0 || score2 > 100 || score3 < 0 || score3 > 100) {
+      showError("Invalid score. Enter a value between 0 and 100.");
+      return;
+    }
+
+    // Overall verdict: Pass if the average is 50 or above, otherwise Fail
+    var verdict = average >= 50 ? "Pass" : "Fail";
+
+    var lines = [
+      ["r-head", "Student: " + student],
+      ["r-row", course1 + ": " + grade1 + " - " + (score1 >= 50 ? "Pass" : "Fail")],
+      ["r-row", course2 + ": " + grade2 + " - " + (score2 >= 50 ? "Pass" : "Fail")],
+      ["r-row", course3 + ": " + grade3 + " - " + (score3 >= 50 ? "Pass" : "Fail")],
+      ["r-row", "Average: " + pyFloat(average)],
+      ["r-verdict " + (verdict === "Pass" ? "pass" : "fail"), "Verdict: " + verdict]
+    ];
+
+    out.hidden = false;
+    out.innerHTML = "";
+    var report = document.createElement("div");
+    report.className = "report";
+    lines.forEach(function (l) {
+      var row = document.createElement("div");
+      row.className = l[0];
+      row.textContent = l[1];
+      report.appendChild(row);
+    });
+    out.appendChild(report);
+  });
+</script>
