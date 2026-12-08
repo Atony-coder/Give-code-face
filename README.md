@@ -1,7 +1,9 @@
 # Give-code-face
 
 Name: Adrian Sarpong
+
 Cohort: D
+
 Brief I chose: Grade Checker
 
  **How to run main.py**
