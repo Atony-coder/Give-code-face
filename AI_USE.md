@@ -1,8 +1,8 @@
-# AI use
+ **AI use**
 
 **Platform:** Claude (claude.ai)
 
-I wrote the Python program (main.py) myself. Claude built the web page version from it and helped me publish it on GitHub.
+I wrote the Python program myself. Claude built the web page version from it and helped me publish it on GitHub.
 
 ## Prompts, in order
 
@@ -20,13 +20,10 @@ I wrote the Python program (main.py) myself. Claude built the web page version f
 12. "It's the save button in settings" — Claude explained the button is disabled until a file is committed.
 13. "For the branch settings, main and root are already selected" — Claude said Pages was already on and Save was greyed out because nothing needed changing.
 14. (Screenshot of the Pages settings) "Where is the link" — Claude gave me the live link.
-15. "Also, the link should be in the readme" — Claude wrote a README with the link.
-16. "I have already made the read me" — Claude showed how to edit my existing README.
-17. "Yes, the code tab shows it" — Claude asked me to open the link.
-18. "no" — Claude asked what the page showed.
-19. "The page shows the 404 message. I cant find pages build and deployment" — Claude said to make a new commit to start the build.
-20. (Screenshot of the Actions tab) — Claude read the build status and said the site should be live.
-21. (Screenshot of my site showing the README) — Claude said the HTML file needed to be named index.html.
-22. "Okay, it works. So do I post the link in github?" — Claude said the link was already in the README and suggested adding it to the About box.
-23. "I sent you the instructions for what to submit right?" — Claude said it didn't see them.
-24. (Screenshots of the assignment instructions) "This is it" — Claude drafted a README and this file from the checklist.
+15. "I have already made the read me" — Claude showed how to edit my existing README.
+16. "Yes, the code tab shows it" — Claude asked me to open the link.
+17. "no" — Claude asked what the page showed.
+18. "The page shows the 404 message. I cant find pages build and deployment" — Claude said to make a new commit to start the build.
+19. (Screenshot of the Actions tab) — Claude read the build status and said the site should be live.
+20. (Screenshot of my site showing the README) — Claude explained that the HTML file needed to be named index.html.
+21. "Okay, it works. So do I post the link in github?" — Claude explained that the link was already in the README and suggested adding it to the About box.
