@@ -28,7 +28,7 @@ Each row uses three course scores. Output lines are in the order the app prints 
 
 | Tests | Inputs | Python Output (run in VS Code) | App Output |
 |-------|--------|--------------------------------|------------|
-| Normal | 70-Math. 85-History. 60-Japanese | Math :B - Pass. History: A - Pass. Japanese: C - Pass. Average:71.6. Verdict: Pass |Math: B - Pass. History: A - Pass. Japanese: C - Pass. Average: 71.6. Verdict: Pass |
+| Normal | 70-Math. 85-History. 60-Japanese | Math: B - Pass. History: A - Pass. Japanese: C - Pass. Average: 71.6. Verdict: Pass |Math: B - Pass. History: A - Pass. Japanese: C - Pass. Average: 71.6. Verdict: Pass |
 | Boundary | 50-Sociology. 50-Literature. 50-Algebra. | Sociology: D - Pass. Literature: D - Pass. Algebra: D - Pass. Average: 50.0. Verdict: Pass | Sociology: D - Pass. Literature: D - Pass. Algebra: D - Pass. Average: 50.0. Verdict: Pass |
 | Just below the boundary | 49-Meteorology. 49-Intro to Business. 49-Cognitive Science. | Meteorology: F - Fail. Intro to Business: F - Fail. Cognitive Science: F - Fail. Average: 49.0. Verdict: Fail | Meteorology: F - Fail. Intro to Business: F - Fail. Cognitive Science: F - Fail. Average:49.0. Verdict: Fail |
 | Mixed | 48-Architecture. 98-Chemistry. 75-Biology. | Architecture: F - Fail. Chemistry: A - Pass. Biology: B - Pass. Average: 73.6. Verdict: Pass | Architecture: F - Fail. Chemistry: A - Pass. Biology: B - Pass. Average: 73.6. Verdict: Pass |
