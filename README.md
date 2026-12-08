@@ -10,7 +10,7 @@ Brief: Grade Checker
 
 1. Install Python 3 from python.org if you don't have it.
 2. Open a terminal in this folder.
-3. Run `python main.py` (or `python3 main.py` on Mac and Linux).
+3. Run `python main.py.
 4. Type the student's name, then each course name and its score when asked.
 
 **Link to Live app:**
